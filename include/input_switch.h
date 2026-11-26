@@ -8,8 +8,9 @@
  * libraries use, so a port keeps its input code. The default layout:
  *   A = A, B = B, X = 2, Y = 1, D-pad = D-pad,
  *   + / R / ZR = PLUS, - / L / ZL = MINUS.
- * HOME belongs to the system on the Switch and is never reported; the
- * keyboard's Esc and Home keys map to HOME instead (see INPUT_BUTTON_HOME). */
+ * HOME belongs to the system on the Switch and cannot be read, so a click of
+ * either stick stands in for it; the keyboard's Esc and Home keys map to it
+ * too (INPUT_BUTTON_HOME). */
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -32,7 +33,7 @@ extern "C" {
 #define WPAD_BUTTON_UP    0x0800
 #define WPAD_BUTTON_PLUS  0x1000
 #endif
-#define INPUT_BUTTON_HOME WPAD_BUTTON_HOME /* keyboard only on the Switch */
+#define INPUT_BUTTON_HOME WPAD_BUTTON_HOME /* a stick click, or Esc / Home on a keyboard */
 #define INPUT_BUTTON_Z (1u << 28)          /* kept for libwiiinput; never set here */
 #define INPUT_BUTTON_C (1u << 29)
 
@@ -81,6 +82,9 @@ const char *INPUT_Source(void);
  * length; *src (optional) receives the device name. */
 float INPUT_Stick(int which, float *x, float *y, const char **src);
 float INPUT_StickRaw(int which, float *x, float *y, const char **src);
+
+/* ---- Wii Remote pointer, kept for libwiiinput's API: there is none on the Switch ---- */
+bool INPUT_Pointer(float *x, float *y);
 
 /* ---- Motion ---- */
 /* Largest acceleration magnitude (in g) over the controllers (0 if none). */
@@ -161,7 +165,7 @@ void INPUT_MousePosition(int *x, int *y);
 void INPUT_MouseSetPosition(int x, int y);
 void INPUT_MouseSetSpeed(int multiplier);
 void INPUT_MouseDelta(int *dx, int *dy, int *wheel);
-uint32_t INPUT_MouseButtons(void);     /* INPUT_MOUSE_* held */
+uint32_t INPUT_MouseButtonsHeld(void); /* INPUT_MOUSE_* held */
 uint32_t INPUT_MouseButtonsDown(void);
 
 #ifdef __cplusplus

@@ -23,6 +23,7 @@ static const char *source_ = "";
 static uint32_t fold(u64 b)
 {
     uint32_t r = 0;
+    if (b & (HidNpadButton_StickL | HidNpadButton_StickR)) r |= WPAD_BUTTON_HOME; /* the real HOME is the system's */
     if (b & HidNpadButton_A) r |= WPAD_BUTTON_A;
     if (b & HidNpadButton_B) r |= WPAD_BUTTON_B;
     if (b & HidNpadButton_X) r |= WPAD_BUTTON_2;
@@ -310,6 +311,8 @@ uint32_t INPUT_ButtonsDown(void) { return down; }
 uint32_t INPUT_ButtonsUp(void) { return up_; }
 const char *INPUT_Source(void) { return source_; }
 
+bool INPUT_Pointer(float *x, float *y) { (void)x; (void)y; return false; }
+
 float INPUT_Gforce(void)
 {
     float best = 0;
@@ -435,5 +438,5 @@ void INPUT_MouseSetPosition(int x, int y)
 }
 void INPUT_MouseSetSpeed(int m) { mouse_speed = m > 0 ? m : 1; }
 void INPUT_MouseDelta(int *dx, int *dy, int *w) { if (dx) *dx = mouse_dx; if (dy) *dy = mouse_dy; if (w) *w = mouse_wheel; }
-uint32_t INPUT_MouseButtons(void) { return mouse_btn; }
+uint32_t INPUT_MouseButtonsHeld(void) { return mouse_btn; }
 uint32_t INPUT_MouseButtonsDown(void) { return mouse_btn_down; }

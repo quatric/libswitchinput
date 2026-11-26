@@ -15,10 +15,10 @@ handling.
 - Gyro/accelerometer strength with `INPUT_Gforce()`
 
 Default layout: A = A, B = B, X = 2, Y = 1, D-pad = D-pad, + / R / ZR = PLUS,
-- / L / ZL = MINUS. The Switch's HOME button belongs to the system and is never
-reported, so apps that quit on HOME should offer another way (a menu entry, or
-`+` and `-` together); the keyboard's Esc and Home keys map to
-`WPAD_BUTTON_HOME`.
+- / L / ZL = MINUS. The Switch's HOME button belongs to the system and cannot be
+read, so a click of either stick stands in for `WPAD_BUTTON_HOME` (as do the
+keyboard's Esc and Home keys). `INPUT_Pointer()` exists for libwiiinput's API
+and always returns false; touches come through `INPUT_Touch()`.
 
 ## Build
 
