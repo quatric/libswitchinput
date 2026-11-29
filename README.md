@@ -53,3 +53,11 @@ test program.
 
 The library compiles and links with devkitA64; behaviour on a console or in
 Ryujinx is untested. Battery level is not read (`battery` is always -1).
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
