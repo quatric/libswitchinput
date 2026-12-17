@@ -33,16 +33,16 @@ extern "C" {
 #define WPAD_BUTTON_UP    0x0800
 #define WPAD_BUTTON_PLUS  0x1000
 #endif
-#define INPUT_BUTTON_HOME WPAD_BUTTON_HOME /* a stick click, or Esc / Home on a keyboard */
-#define INPUT_BUTTON_Z (1u << 28)          /* kept for libwiiinput; never set here */
-#define INPUT_BUTTON_C (1u << 29)
+#define INPUT_BUTTON_HOME      WPAD_BUTTON_HOME /* a stick click, or Esc / Home on a keyboard */
+#define INPUT_BUTTON_Z         (1u << 28)       /* kept for libwiiinput; never set here */
+#define INPUT_BUTTON_C         (1u << 29)
 
-#define INPUT_MOUSE_LEFT   (1 << 0)
-#define INPUT_MOUSE_RIGHT  (1 << 1)
-#define INPUT_MOUSE_MIDDLE (1 << 2)
+#define INPUT_MOUSE_LEFT       (1 << 0)
+#define INPUT_MOUSE_RIGHT      (1 << 1)
+#define INPUT_MOUSE_MIDDLE     (1 << 2)
 
-#define INPUT_STICK_LEFT  0
-#define INPUT_STICK_RIGHT 1
+#define INPUT_STICK_LEFT       0
+#define INPUT_STICK_RIGHT      1
 
 /* INPUT_InitEx() flags */
 #define INPUT_INIT_NO_POINTER  (1u << 0) /* no touch screen cursor */
@@ -65,7 +65,7 @@ void INPUT_SetScreenSize(int width, int height);
 void INPUT_Update(void);
 
 /* ---- Controller buttons (WPAD_BUTTON_*) ---- */
-uint32_t INPUT_PadsHeld(void);    /* controllers only */
+uint32_t INPUT_PadsHeld(void); /* controllers only */
 uint32_t INPUT_PadsDown(void);
 uint32_t INPUT_ButtonsHeld(void); /* controllers + keyboard map + touch button */
 uint32_t INPUT_ButtonsDown(void);
@@ -100,11 +100,11 @@ void INPUT_SetTouchButton(uint32_t button);
 #define INPUT_CURSOR_MOUSE (1u << 1)
 #define INPUT_CURSOR_STICK (1u << 2) /* off by default */
 #define INPUT_CURSOR_TOUCH (1u << 3)
-void     INPUT_SetCursorMode(uint32_t modes);
+void INPUT_SetCursorMode(uint32_t modes);
 uint32_t INPUT_GetCursorMode(void);
-bool     INPUT_CursorActive(void);
-void     INPUT_CursorPosition(int *x, int *y);
-bool     INPUT_CursorMoved(void);
+bool INPUT_CursorActive(void);
+void INPUT_CursorPosition(int *x, int *y);
+bool INPUT_CursorMoved(void);
 
 /* ---- Every controller, one by one ---- */
 typedef enum {
@@ -112,23 +112,23 @@ typedef enum {
     INPUT_DEV_JOYCON_PAIR,  /* two Joy-Con as one pad */
     INPUT_DEV_JOYCON_LEFT,  /* a single Joy-Con, held sideways */
     INPUT_DEV_JOYCON_RIGHT,
-    INPUT_DEV_PRO,          /* Pro Controller and other full-key pads */
-    INPUT_DEV_GAMECUBE      /* GameCube controller through the adapter */
+    INPUT_DEV_PRO,     /* Pro Controller and other full-key pads */
+    INPUT_DEV_GAMECUBE /* GameCube controller through the adapter */
 } input_device_kind;
 
 typedef struct {
     input_device_kind kind;
-    int         port;     /* player slot, from 0 (handheld is slot 8) */
+    int port; /* player slot, from 0 (handheld is slot 8) */
     const char *name;
-    uint32_t    held;     /* folded WPAD_BUTTON_* */
-    uint32_t    down;
-    uint64_t    raw;      /* libnx's HidNpadButton_* bits */
-    float       lx, ly, rx, ry; /* sticks, -1..1, y up */
-    float       lt, rt;   /* analog triggers 0..1 (GameCube), else 0 or 1 */
-    int         battery;  /* 0..100, -1 when unknown (always, for now) */
+    uint32_t held; /* folded WPAD_BUTTON_* */
+    uint32_t down;
+    uint64_t raw;         /* libnx's HidNpadButton_* bits */
+    float lx, ly, rx, ry; /* sticks, -1..1, y up */
+    float lt, rt;         /* analog triggers 0..1 (GameCube), else 0 or 1 */
+    int battery;          /* 0..100, -1 when unknown (always, for now) */
 } input_device;
 
-int  INPUT_DeviceCount(void);
+int INPUT_DeviceCount(void);
 bool INPUT_DeviceGet(int index, input_device *out);
 /* Rumble the device at `index` in the current list until turned off. */
 void INPUT_DeviceRumble(int index, bool on);
@@ -147,15 +147,15 @@ uint8_t INPUT_KeyModifiers(void);
 
 typedef struct {
     uint8_t code; /* USB HID usage code */
-    char    ch;   /* printable ASCII for the press (US layout), else 0 */
+    char ch;      /* printable ASCII for the press (US layout), else 0 */
     uint8_t mods; /* INPUT_MOD_* held at the time of the press */
 } input_key_event;
 bool INPUT_KeyPop(input_key_event *ev);
 
 /* Keyboard-as-controller mapping. The default: arrows = D-pad, Enter = A,
  * Backspace = B, X = 1, Y = 2, Delete = -, Esc/Home = HOME. */
-void     INPUT_KeyboardMapClear(void);
-void     INPUT_KeyboardMapSet(uint8_t keycode, uint32_t button);
+void INPUT_KeyboardMapClear(void);
+void INPUT_KeyboardMapSet(uint8_t keycode, uint32_t button);
 uint32_t INPUT_KeyboardPadHeld(void);
 uint32_t INPUT_KeyboardPadDown(void);
 
