@@ -61,3 +61,7 @@ Ryujinx is untested. Battery level is not read (`battery` is always -1).
 
 - Email: quatricsoftware@gmail.com
 - Discord: https://discord.gg/GDsUqK498S
+
+---
+
+More open-source projects from [quatric software](https://quatricsoftware.com/).
